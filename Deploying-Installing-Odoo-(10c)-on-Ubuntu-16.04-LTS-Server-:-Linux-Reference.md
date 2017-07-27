@@ -1,4 +1,4 @@
-# Deploying Odoo (10) on Ubuntu 16.04 LTS Server
+# Deploying Odoo (10c) on Ubuntu 16.04 LTS Server
 
 ### Add  System User named `odoo`
 
