@@ -62,17 +62,18 @@
     ```
 
 8. Install python library
-    ``` 
+
+
     cd /home/odoo/odoo
     pip install -r requirements.txt
-    ```
 
 9. Create odoo user for postgresql with database creation rights
-    ```
+
+
     su postgres
     createuser -d odoo
     exit
-    ```
+
 
 10.  Install [`wkhtmltopdf`](https://wkhtmltopdf.org) [0.12.1](https://github.com/wkhtmltopdf/wkhtmltopdf/releases/tag/0.12.1) !! 
 (0.12.1 is identified to be working perfect with odoo, other version have bug and you may encounter unexpected issues. ) 
@@ -81,14 +82,14 @@ Get correct installer of wkhtmlpdf for your OS from here :     https://github.co
 
 (Below instruction are for  x64 bit machine with an ubuntu x64 bit 16.04) 
 
-    ```
+
     apt-get install fontconfig libfontconfig1 libxrender1 fontconfig-config
     wget https://github.com/wkhtmltopdf/wkhtmltopdf/releases/download/0.12.1/wkhtmltox-0.12.1_linux-trusty-amd64.deb
     dpkg -i wkhtmltox-0.12.1_linux-trusty-amd64.deb
     cd /usr/local/bin/
     cp wkhtmltoimage /usr/bin/wkhtmltoimage
     cp wkhtmltopdf /usr/bin/wkhtmltopdf
-    ```
+
 
 11. Testing the installation of odoo is working correction  (this is optional) : 
 
@@ -111,87 +112,88 @@ exit
 
    12.1. Create a log directory
         
-        ```
+
         su odoo
 	mkdir /home/odoo/log or /var/log.odoo
-        ```
+
 
    12.2. Create odoo config file: following command will generate the Odoo config file with all parameter set to give -c file path)
 
-        ```
+
         cd /home/odoo/odoo
 	./odoo-bin -s -c /home/odoo/odoo.conf --stop-after-init --logfile=/home/odoo/log/odoo.log
-        ```
+
 
    12.3. Create the odoo daemons (init.d) file :
 
-        ```        
+
         exit 
         cp /home/odoo/odoo/debian/init /etc/init.d/odoo 
 
-        ```
 
    12.4. Update the odoo daemons (init.d) file permissions (linux accessrigths)
-        ```
+
+
         chmod 755 /etc/init.d/odoo
-        ````
+
 
    12.5. Modify the odoo daemons (init.d) file parameters (Update odoo server executable file path, config file path and odoo log file path in daemons file )
         
-        ```
+
         nano /etc/init.d/odoo
-        ```
+
 
       12.5.1 Update file with the following lines (replace existing lines with this lines):
 
-        ```
+
         DAEMON = /home/odoo/odoo/odoo-bin
 	CONFIGFILE = /home/odoo/odoo.conf
 	LOGFILE = /home/odoo/log/odoo-server.log
-        ```
+
 
 12.6 Testing the Odoo daemons (init.d)  script : 
 
-        ```
+
         /etc/init.d/odoo start
-        ```
+
 
        Test again on `http://<yourip>:8069`
 
 12.7. Ensure that the Odoo daemons (init.d)  script runs at on system boot at startup
 
-        ```
+
         update-rc.d odoo defaults
-        ```
+
 
 13. Running Odoo behind proxy servers (configure nginx for odoo: edit conf file), you can find nginx configuration at below URL:
-  * https://www.odoo.com/documentation/10.0/setup/deploy.html
+     * https://www.odoo.com/documentation/10.0/setup/deploy.html
 
 
 14. Basic Security Measures: Odoo more accessible on the port and change the master password
    14.1. Update Odoo conf file from :
 
-        ```
+
        vim /home/odoo/odoo.conf
-        ```      
-   Change following parameter 
-        ```
+
+Change following parameter 
+
         admin_passwd = admin 
 	Xmlrpc_interface =
 	proxy_mode = False
-        ```
+
+
      With 
-        ```
+
         admin_passwd = your_secret_password
 	xmlrpc_interface = 127.0.0.1
 	proxy_mode = True
-        ```
+
 
    14.2 Finally Restart odoo server
 
-        ```
+
         /etc/init.d/odoo restart
-        ```
+
 
 
 
@@ -225,7 +227,7 @@ For testing and production run Odoo in multi-processing mode to get maximum out 
   * https://doc.odoo.com/trunk/server/02_architecture
 
 *  Basic Postgresql tuning can be done by following this URL : 
-  * http://pgtune.leopard.in.ua/
+   * http://pgtune.leopard.in.ua/
 
 * More on articles on postgresql tuning : 
   * https://wiki.postgresql.org/wiki/Tuning_Your_PostgreSQL_Server
